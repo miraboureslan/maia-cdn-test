@@ -1,0 +1,31 @@
+# MAIA SDK: test build
+
+`maia.js` is the one file that puts MAIA, Medad's staff assistant, inside a product page. This repository holds a **test build** for trying it out. It is not the production CDN, and the file can change at any time.
+
+## Use it
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/miraboureslan/maia-cdn-test/maia.js"></script>
+
+<!-- MAIA fills this element: give it a height -->
+<maia-page style="height: 720px"></maia-page>
+
+<script>
+    const maia = Maia.initFull({ url: 'https://<MAIA address>' })
+</script>
+```
+
+Or docked to a side of the window, with no element: `Maia.initFull({ url: '…', layout: 'panel' })`.
+
+To keep one exact build while you test, use its commit in the address: `https://cdn.jsdelivr.net/gh/miraboureslan/maia-cdn-test@<commit>/maia.js`.
+
+## Before it works in your page
+
+- MAIA's server allows your page's origin: Pulse's `CORS_ORIGINS`, with `CORS_ALLOW_CREDENTIALS=true`.
+- Your page and MAIA share a parent domain (for example `learn.uni.edu.sa` and `maia.uni.edu.sa`), so MAIA's sign-in reaches your page.
+
+The full guide (options, events, colours, the side panel) is in the Pulse repository, `packages/maia/src/embed/README.md`. The file is built there with `pnpm build:cdn` (in `packages/maia`), which writes `cdn/dist/maia.js`.
+
+## After a new build is pushed
+
+The CDN keeps its copy for up to 12 hours. Clear it by opening https://purge.jsdelivr.net/gh/miraboureslan/maia-cdn-test/maia.js. Browsers may keep the previous file for up to 7 days: reload without the cache (Ctrl+Shift+R).
