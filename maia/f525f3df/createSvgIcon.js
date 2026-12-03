@@ -1,0 +1,1 @@
+import{b0 as o,r,j as m,d as c}from"./app.js";function u(t,a){function e(n,s){return m.jsx(o,c({"data-testid":`${a}Icon`,ref:s},n,{children:t}))}return e.muiName=o.muiName,r.memo(r.forwardRef(e))}export{u as c};

@@ -1,6 +1,6 @@
-# MAIA SDK: test build
+# MAIA: test build
 
-`maia.js` is the one file that puts MAIA, Medad's staff assistant, inside a product page. This repository holds a **test build** for trying it out. It is not the production CDN, and the file can change at any time.
+`maia.js` puts MAIA, Medad's staff assistant, inside a product page. It is a small script that loads the rest of MAIA from the `maia` folder next to it. This repository holds a **test build** for trying it out. It is not the production CDN, and the files can change at any time.
 
 ## Use it
 
@@ -24,7 +24,7 @@ To keep one exact build while you test, use its commit in the address: `https://
 - MAIA's server allows your page's origin: Pulse's `CORS_ORIGINS`, with `CORS_ALLOW_CREDENTIALS=true`.
 - Your page and MAIA share a parent domain (for example `learn.uni.edu.sa` and `maia.uni.edu.sa`), so MAIA's sign-in reaches your page.
 
-The full guide (options, events, colours, the side panel) is in the Pulse repository, `packages/maia/src/embed/README.md`. The file is built there with `pnpm build:cdn` (in `packages/maia`), which writes `cdn/dist/maia.js`.
+The full guide (options, events, colours, the side panel) is in the Pulse repository, `packages/maia/src/embed/README.md`. The files are built there with `pnpm build:cdn` (in `packages/maia`), which writes `cdn/dist`: copy everything in it here.
 
 ## After a new build is pushed
 

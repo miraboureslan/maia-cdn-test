@@ -1,0 +1,1 @@
+import{j as r,aP as a,C as e,P as p}from"./app.js";const l=({open:o})=>r.jsx("div",{children:r.jsx(a,{sx:{color:"#fff",zIndex:s=>s.zIndex.drawer+1},open:o,children:r.jsx(e,{color:"inherit"})})});l.propTypes={open:p.bool};export{l as B};

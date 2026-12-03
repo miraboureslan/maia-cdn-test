@@ -1,0 +1,1 @@
+import{p as o}from"./app.js";const t=s=>o.post("/auth/resolve",s),e=s=>o.post("/auth/login",s),a=s=>o.get(`/auth/permissions/${s}`),i=s=>o.get(`/auth/sso-success?token=${s}`),l={resolveLogin:t,login:e,getAllPermissions:a,ssoSuccess:i};export{l as a};
