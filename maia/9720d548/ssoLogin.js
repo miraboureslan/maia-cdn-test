@@ -1,0 +1,1 @@
+const o=()=>"maia",p=n=>{if(n!=="openid")return`/api/v1/${n}/login`;const a=new URLSearchParams({origin:window.location.origin}),i=o();return a.set("app",i),`/api/v2/openid/login?${a}`};export{p as s};

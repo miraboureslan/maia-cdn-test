@@ -2,7 +2,18 @@
 
 `maia.js` puts MAIA, Medad's staff assistant, inside a product page. It is a small script that loads the rest of MAIA from the `maia` folder next to it. This repository holds a **test build** for trying it out. It is not the production CDN, and the files can change at any time.
 
-## Use it
+## The bot
+
+A button in the corner of every page that opens MAIA in a small window:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/miraboureslan/maia-cdn-test/maia.js"></script>
+<script>
+    Maia.init({ url: 'https://<MAIA address>' })
+</script>
+```
+
+## MAIA as a page
 
 ```html
 <script src="https://cdn.jsdelivr.net/gh/miraboureslan/maia-cdn-test/maia.js"></script>
@@ -15,8 +26,6 @@
 </script>
 ```
 
-Or docked to a side of the window, with no element: `Maia.initFull({ url: '…', layout: 'panel' })`.
-
 To keep one exact build while you test, use its commit in the address: `https://cdn.jsdelivr.net/gh/miraboureslan/maia-cdn-test@<commit>/maia.js`.
 
 ## Before it works in your page
@@ -24,7 +33,7 @@ To keep one exact build while you test, use its commit in the address: `https://
 - MAIA's server allows your page's origin: Pulse's `CORS_ORIGINS`, with `CORS_ALLOW_CREDENTIALS=true`.
 - Your page and MAIA share a parent domain (for example `learn.uni.edu.sa` and `maia.uni.edu.sa`), so MAIA's sign-in reaches your page.
 
-The full guide (options, events, colours, the side panel) is in the Pulse repository, `packages/maia/src/embed/README.md`. The files are built there with `pnpm build:cdn` (in `packages/maia`), which writes `cdn/dist`: copy everything in it here.
+The full guide (options, events, colours) is in the Pulse repository, `packages/maia/src/embed/README.md`. The files are built there with `pnpm build:cdn` (in `packages/maia`), which writes `cdn/dist`: copy everything in it here.
 
 ## After a new build is pushed
 
