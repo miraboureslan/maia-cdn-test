@@ -26,14 +26,17 @@ A button in the corner of every page that opens MAIA in a small window:
 </script>
 ```
 
+Your colours and font, optional: `theme: { primary: '#0079ca', background: '#ffffff', radius: 8, font: "'Cairo', sans-serif" }`. Your page loads the font; without `font`, MAIA uses its own Inter, which comes with its files.
+
 To keep one exact build while you test, use its commit in the address: `https://cdn.jsdelivr.net/gh/miraboureslan/maia-cdn-test@<commit>/maia.js`.
 
 ## Before it works in your page
 
 - MAIA's server allows your page's origin: Pulse's `CORS_ORIGINS`, with `CORS_ALLOW_CREDENTIALS=true`.
 - Your page and MAIA share a parent domain (for example `learn.uni.edu.sa` and `maia.uni.edu.sa`), so MAIA's sign-in reaches your page.
+- If your page sends a Content-Security-Policy, it allows `https://cdn.jsdelivr.net` for scripts, connections and fonts. MAIA loads nothing from Google.
 
-The full guide (options, events, colours) is in the Pulse repository, `packages/maia/src/embed/README.md`. The files are built there with `pnpm build:cdn` (in `packages/maia`), which writes `cdn/dist`: copy everything in it here.
+The full guide (options, events, colours and font) is in the Pulse repository, `packages/maia/src/embed/README.md`. The files are built there with `pnpm build:cdn` (in `packages/maia`), which writes `cdn/dist`: copy everything in it here.
 
 ## After a new build is pushed
 
