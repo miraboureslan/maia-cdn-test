@@ -34,6 +34,7 @@ To keep one exact build while you test, use its commit in the address: `https://
 
 - MAIA's server allows your page's origin: Pulse's `CORS_ORIGINS`, with `CORS_ALLOW_CREDENTIALS=true`.
 - Your page and MAIA share a parent domain (for example `learn.uni.edu.sa` and `maia.uni.edu.sa`), so MAIA's sign-in reaches your page.
+- MAIA keeps who is signed in in your page's `localStorage` under names starting with `maia:` (`maia:user`, ...). It never touches your own entries or your page's cookies.
 - If your page sends a Content-Security-Policy, it allows `https://cdn.jsdelivr.net` for scripts, connections and fonts. MAIA loads nothing from Google.
 
 The full guide (options, events, colours and font) is in the Pulse repository, `packages/maia/src/embed/README.md`. The files are built there with `pnpm build:cdn` (in `packages/maia`), which writes `cdn/dist`: copy everything in it here.
